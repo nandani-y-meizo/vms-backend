@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package license;
+
+option go_package = "shared/proto/license";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+
+
+service LicenseService {
+  rpc GetLicense(LicenseRequest) returns (LicenseResponse);
+}
+
+message LicenseRequest {
+  string company_code = 1;
+}
+
+message LicenseResponse {
+  bool success = 1;
+  License license = 2;
+}
+
+message License {
+  string id = 1;
+  string license_id = 2;
+  string license_code = 3;
+  string group_code = 4;
+  string company_code = 5;
+  string company_name = 6;
+  string product_code = 7;
+  string product_name = 8;
+  string license_type = 9;
+
+  google.protobuf.Timestamp start_date = 10;
+  google.protobuf.Timestamp end_date = 11;
+
+  google.protobuf.Int32Value days_left = 12;   // nullable
+  int32 days_used = 13;
+
+  bool is_demo = 14;
+  google.protobuf.Timestamp demo_end_date = 15;  // nullable
+
+  int32 days_extensions = 16;
+  int32 max_extensions = 17;
+
+  bool is_active = 18;
+  bool is_meta_license = 19;
+
+  google.protobuf.StringValue parent_license_id = 20; // nullable
+
+  google.protobuf.Timestamp created_at = 21;
+  google.protobuf.Timestamp updated_at = 22; // nullable
+}
